@@ -9,26 +9,13 @@ def read_root():
 
 
 
-@app.get("/hello")
-def read_hello():
-    a = 5
-    b = 12
-    c = a + b
-    return {"message": f"How are you? The sum of {a} and {b} is {c}."}
-
-
-@app.get("/hello")
-def read_hello():
-    a = 5
-    b = 12
+@app.get("/sum")
+def read_sum(a: int, b: int):
     c = a + b
     return {"message": f"How are you? The sum of {a} and {b} is {c}."}
 
 
 
-@app.get("/hello")
-def read_hello():
-    a = 5
-    b = 12
-    c = a + b
-    return {"message": f"How are you? The sum of {a} and {b} is {c}."}
+@app.get("/greeting/{name}")
+def read_greeting(name: str):
+    return {"message": f"Hello, {name} how are you!?"}
